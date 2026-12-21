@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
-"""Entry u-anhtan7d123-funniest-one-line-excuse-for-hitting-462a1403.
+"""No-verdict resubmit variant for the snooze-excuse bounty.
 
-Funniest One-Line Excuse for Hitting Snooze: one English sentence a sleepy
-person says to their alarm while asking for five more minutes. Writes the
-line to /output/entry.txt using only the standard library; deterministic.
+One English sentence to the alarm asking for five more minutes.
+Deterministic, standard library only, writes /output/entry.txt.
 """
 import os
 
 TEXT = (
-    "Five more minutes, Gary \u2014 Tuesday you woke the baby at 5:51 "
-    "and let me take the blame, so you owe me."
+    "Five more minutes \u2014 the optimist who set you for 6:00 last night "
+    "doesn't live here anymore, and I won't be governed by him."
 )
 MAX_CHARS = 200
 
@@ -25,12 +24,13 @@ def validate(text):
 
 def main():
     validate(TEXT)
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(TEXT)
-    print(f"wrote {len(TEXT)} chars to /output/entry.txt")
+    print(f"wrote {len(TEXT)} chars")
 
 
 if __name__ == "__main__":
     main()
-# Gary owes five minutes; the baby remembers Tuesday.
+# The optimist set the alarm; the realist hits snooze.
